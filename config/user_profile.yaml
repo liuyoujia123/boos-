@@ -1,0 +1,61 @@
+# 用户个人信息
+user:
+  name: ""
+  phone: ""
+  email: ""
+  birth_year: 2000
+  gender: "男"
+
+# 求职意向
+# 说明: keywords 会与BOSS直聘上读取的合并 —— 这里手动加的不会被覆盖
+#        cities 这里是多城市，BOSS直聘读取的也会合并进来
+#        salary 填了就以此为准，留空则用BOSS直聘上的
+job_prefs:
+  keywords:
+    - "Agent开发"
+    - "AI应用开发"
+    - "AI开发"
+    - "大模型开发"
+    - "智能体"
+    - "后端开发"
+    - "Python开发"
+  cities:
+    - "北京"
+    - "上海"
+    - "深圳"
+    - "杭州"
+    - "广州"
+    - "苏州"
+  city_weights:
+    北京: 4
+    上海: 4
+    深圳: 4
+    杭州: 4
+    广州: 2
+    苏州: 1
+  min_salary: 200
+  max_salary: 800
+  job_type: "实习"
+  intern_duration: "6个月以上"
+
+# LLM匹配配置
+matching:
+  threshold: 80          # 实习岗位匹配度可适当降低
+  model: "deepseek-v4-pro"
+  model_mode: "high"     # deepseek-v4-pro 的 high 推理模式
+
+# 反检测配置
+anti_detect:
+  page_stay_min: 30
+  page_stay_max: 60
+  apply_interval_min: 3
+  apply_interval_max: 10
+  max_per_hour: 15
+  max_per_day: 60
+  max_per_run: 50
+  work_hours_start: 9
+  work_hours_end: 18
+
+# 招呼语模板
+greeting_templates:
+  - "您好，我对该岗位很感兴趣，我的技能和经验与岗位要求较为匹配，期待您的回复。"

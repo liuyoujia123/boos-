@@ -1,0 +1,8 @@
+.env
+browser_data/
+logs/
+storage/*.db
+__pycache__/
+*.pyc
+.DS_Store
+resume.pdf
