@@ -188,6 +188,7 @@ class BossAgent:
                             job_type=self.config["job_prefs"].get("job_type", "全职"),
                             intern_duration=self.config["job_prefs"].get("intern_duration", ""),
                             min_salary=self.config["job_prefs"].get("min_salary", 0) or 0,
+                            max_salary=self.config["job_prefs"].get("max_salary", 9999) or 9999,
                         )
 
                         score = match_result.get("match_score", 0)

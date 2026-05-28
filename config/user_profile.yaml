@@ -32,7 +32,7 @@ job_prefs:
     深圳: 4
     杭州: 4
     广州: 2
-    苏州: 1
+    苏州: 3
   min_salary: 200
   max_salary: 800
   job_type: "实习"
@@ -50,7 +50,7 @@ anti_detect:
   page_stay_max: 60
   apply_interval_min: 3
   apply_interval_max: 10
-  max_per_hour: 15
+  max_per_hour: 50
   max_per_day: 60
   max_per_run: 50
   work_hours_start: 9

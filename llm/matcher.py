@@ -13,10 +13,11 @@ MATCH_PROMPT = """你是一位专业的招聘顾问和职业规划师。请根�
 
 ## 求职者硬性约束（以下为不可妥协的硬性要求，违反任意一条必须给出"skip"建议）
 - 岗位类型必须为实习，不接受全职或兼职
-- 日薪不低于{min_salary}元/天
-- 岗位不得要求必须是仅限27届毕业生的、出现暑期实习直接跳过
+- 日薪不低于{min_salary}元/天，不高于{max_salary}元/天
+- 岗位不得要求必须是仅限27届毕业生的、出现暑期实习、转正实习则直接给0分
 - 实习时长要求须在求职者可接受范围内：{intern_duration}
-- 碰到字节跳动不要投递，但是可以考虑飞书、抖音。
+- 碰到字节跳动和华为直接给0分，但是可以考虑飞书、抖音
+- 出现java、C++岗位时直接给0分
 
 ## 岗位要求
 - 岗位名称: {job_title}
@@ -85,6 +86,7 @@ class JobMatcher:
         job_type: str = "全职",
         intern_duration: str = "",
         min_salary: int = 0,
+        max_salary: int = 9999,
     ) -> dict:
         """
         评估岗位匹配度
@@ -99,6 +101,7 @@ class JobMatcher:
             job_type=job_type,
             intern_duration=intern_duration or "无要求",
             min_salary=min_salary,
+            max_salary=max_salary,
         )
 
         messages = [
