@@ -25,7 +25,7 @@ class JobScraper:
         logger.info(f"已加载 {len(self.skipped_urls)} 个已处理岗位用于过滤")
 
     async def search_jobs(self, keyword: str, city: str, max_pages: int = 3) -> list[dict]:
-        """从BOSS直聘首页搜索框输入关键词，在结果页上用UI筛选实习"""
+        """从BOSS直聘首页搜索框输入关键词，在结果页上用UI筛选全职"""
         all_jobs = []
         job_type = self.config.get("job_prefs", {}).get("job_type", "")
 
@@ -66,8 +66,8 @@ class JobScraper:
             return all_jobs
 
         # 在搜索结果页面上直接用UI切换筛选条件（不跳转URL！）
-        if job_type == "实习":
-            await self._click_internship_tab()
+        if job_type == "全职":
+            await self._click_fulltime_tab()
             await self.anti.random_sleep(3, 5)
 
         # 如果当前城市不对，切换城市
@@ -114,8 +114,8 @@ class JobScraper:
         logger.info(f"[{keyword}] @ [{city}] 共获取 {len(all_jobs)} 个新岗位")
         return all_jobs
 
-    async def _click_internship_tab(self):
-        """在搜索结果页找到并点击'实习'tab，切换职位类型筛选"""
+    async def _click_fulltime_tab(self):
+        """在搜索结果页找到并点击'全职'tab，切换职位类型筛选"""
         try:
             # 先诊断：看看页面DOM结构
             diagnosis = await self.page.evaluate("""
@@ -152,25 +152,25 @@ class JobScraper:
 
             # 方式1: Playwright locator + force click
             try:
-                tab = self.page.locator('span:text-is("实习"), div:text-is("实习"), li:text-is("实习")').first
+                tab = self.page.locator('span:text-is("全职"), div:text-is("全职"), li:text-is("全职")').first
                 if await tab.count() > 0 and await tab.is_visible():
                     await tab.click(force=True, timeout=5000)
-                    logger.info("  实习tab: Playwright force click → 成功")
+                    logger.info("  全职tab: Playwright force click → 成功")
                     return
             except Exception as e:
                 logger.info(f"  方式1失败: {e}")
 
             # 方式2: 通过text匹配点击
             try:
-                tab = self.page.get_by_text("实习", exact=True).first
+                tab = self.page.get_by_text("全职", exact=True).first
                 if await tab.count() > 0 and await tab.is_visible():
                     await tab.click(force=True, timeout=5000)
-                    logger.info("  实习tab: get_by_text click → 成功")
+                    logger.info("  全职tab: get_by_text click → 成功")
                     return
             except Exception as e:
                 logger.info(f"  方式2失败: {e}")
 
-            # 方式3: JS找到"求职类型"附近的"实习"并触发React事件
+            # 方式3: JS找到"求职类型"附近的"全职"并触发React事件
             result = await self.page.evaluate("""
                 () => {
                     // 找带有"求职类型"或"职位类型"文字的容器
@@ -202,10 +202,10 @@ class JobScraper:
 
                     if (!container) return 'no-container';
 
-                    // 在容器内找"实习"元素并点击
+                    // 在容器内找"全职"元素并点击
                     const items = container.querySelectorAll('span, div, li, a, button');
                     for (const item of items) {
-                        if (item.textContent.trim() === '实习') {
+                        if (item.textContent.trim() === '全职') {
                             // 模拟完整鼠标事件链
                             ['pointerover', 'pointerdown', 'mousedown', 'focus', 'pointerup', 'mouseup', 'click'].forEach(type => {
                                 item.dispatchEvent(new PointerEvent(type, {
@@ -215,16 +215,16 @@ class JobScraper:
                             return 'clicked';
                         }
                     }
-                    return 'no-internship-element';
+                    return 'no-fulltime-element';
                 }
             """)
-            logger.info(f"  实习tab 方式3: {result}")
+            logger.info(f"  全职tab 方式3: {result}")
 
             if result != 'clicked':
-                logger.warning("  实习tab: 所有方式均失败")
+                logger.warning("  全职tab: 所有方式均失败")
 
         except Exception as e:
-            logger.warning(f"  点击实习tab异常: {e}")
+            logger.warning(f"  点击全职tab异常: {e}")
 
     async def _select_city(self, target_city: str):
         """在搜索结果页上切换城市（通过UI交互，不跳转URL）"""

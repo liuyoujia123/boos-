@@ -3,7 +3,7 @@ user:
   name: ""
   phone: ""
   email: ""
-  birth_year: 2000
+  birth_year: 1997
   gender: "男"
 
 # 求职意向
@@ -33,14 +33,13 @@ job_prefs:
     杭州: 4
     广州: 2
     苏州: 3
-  min_salary: 200
-  max_salary: 800
-  job_type: "实习"
-  intern_duration: "6个月以上"
+  min_salary: 7000
+  max_salary: 0
+  job_type: "全职"
 
 # LLM匹配配置
 matching:
-  threshold: 80          # 实习岗位匹配度可适当降低
+  threshold: 80          # 全职岗位匹配度阈值
   model: "deepseek-v4-pro"
   model_mode: "high"     # deepseek-v4-pro 的 high 推理模式
 
